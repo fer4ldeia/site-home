@@ -1,0 +1,6 @@
+*
+!index.html
+!.gitignore
+!img/
+!img/*.jpg
+!img/*.svg

@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aldeia Incompany | Consultoria de performance de times</title>
+<meta name="description" content="Consultoria de performance de times: team building, workshops e trilhas in company em todo o Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --amarelo:#FDE021;   /* destaque sobre fundo escuro e botões */
+    --ouro:#3A3536;      /* rótulos pequenos em grafite; o amarelo entra só como marca-texto */
+    --preto:#231F20; --escuro:#171415;
+    --g1:#3A3536; --g2:#6B6666; --g3:#929090; --g4:#C4C3C3;
+    --creme:#F2EDE4; --creme2:#E8E1D5; --branco:#FFFFFF;
+    --serif:Georgia,"Times New Roman",serif;
+    --max:1200px; --gutter:clamp(16px,4vw,40px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Poppins,system-ui,sans-serif;color:var(--preto);background:var(--branco);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  section{padding:clamp(88px,12vw,160px) 0}
+
+  .rotulo{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro)}
+  .rotulo::before{content:"";width:28px;height:3px;background:var(--amarelo)}
+  .escuro .rotulo,.hero .rotulo{color:var(--amarelo)}
+  h2{text-wrap:balance;max-width:24ch;font-size:clamp(32px,4.2vw,52px);line-height:1.12;font-weight:700;letter-spacing:-.03em;margin-top:0}
+  .it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--preto);background:linear-gradient(transparent 52%,var(--amarelo) 52%,var(--amarelo) 94%,transparent 94%);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .escuro .it,.impacto .it{color:var(--preto);background:var(--amarelo);padding:0 .14em;border-radius:4px}
+  h2 .it{white-space:nowrap}
+  .hero h1{text-wrap:balance}
+  .hero .it{color:var(--amarelo);background:none;padding:0}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:600;font-size:15px;border-radius:999px;padding:15px 26px;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-a{background:var(--amarelo);color:var(--preto)}
+  .btn-p{background:var(--preto);color:var(--branco)}
+  .btn-l{background:transparent;color:var(--preto);border-color:var(--preto)}
+  .btn-c{background:transparent;color:var(--branco);border-color:rgba(255,255,255,.7)}
+  .teste{display:inline-block;font-size:11px;font-weight:600;background:var(--preto);color:var(--amarelo);padding:2px 6px;border-radius:3px;vertical-align:middle;font-family:Poppins,sans-serif;font-style:normal}
+
+  /* Cabeçalho */
+  header{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,box-shadow .25s}
+  header.solido{background:var(--branco);box-shadow:0 1px 0 rgba(35,31,32,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center}
+  .logo img{height:40px;width:auto}
+  .logo .logo-escuro{display:none}
+  header.solido .logo .logo-claro{display:none}
+  header.solido .logo .logo-escuro{display:block}
+  .menu{display:flex;align-items:center;gap:32px;list-style:none}
+  .menu a{color:var(--branco);font-size:14.5px;font-weight:500}
+  .menu .btn{padding:9px 20px;font-size:14px}
+  header.solido .menu a:not(.btn){color:var(--preto)}
+  header.solido .menu .btn-c{color:var(--preto);border-color:var(--preto)}
+  .burger{display:none;background:none;border:0;font:inherit;font-weight:600;color:var(--branco);cursor:pointer}
+  header.solido .burger{color:var(--preto)}
+
+  /* Hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--branco);padding:120px 0 clamp(56px,8vw,96px);background:var(--escuro);overflow:hidden}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(23,20,21,.5) 0%,rgba(23,20,21,.05) 30%,rgba(23,20,21,.35) 55%,rgba(23,20,21,.85) 100%)}
+  .hero .wrap{position:relative;z-index:2;width:100%}
+  .hero h1{font-size:clamp(40px,6.4vw,92px);line-height:1.05;font-weight:700;letter-spacing:-.04em;margin-top:20px;max-width:15ch}
+  .sec-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:64px}
+  .sec-cta p{font-size:clamp(16px,1.5vw,19px);font-weight:500;max-width:46ch}
+  .escuro .sec-cta p,.impacto .sec-cta p{color:#eceaea}
+  .hero h1 .it{font-size:1.04em;letter-spacing:-.02em}
+  .hero-pe{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:32px}
+  .hero-pe p{font-size:clamp(17px,1.7vw,22px);line-height:1.45;max-width:44ch;color:#f3f2f2;font-weight:500}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* Logos */
+  .logos{padding:36px 0;background:var(--branco);border-bottom:1px solid rgba(35,31,32,.08)}
+  .logos-in{overflow:hidden}
+  .logos-tit{text-align:center;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin-bottom:22px}
+  .link-cta{font-weight:600;font-size:16px;border-bottom:2px solid var(--amarelo);padding-bottom:2px;transition:border-color .15s}
+  .link-cta:hover{border-color:var(--preto)}
+  .prazo{font-size:13px;font-weight:600;color:var(--g1);text-align:center;margin-top:12px}
+  .trilho{display:flex;gap:12px;width:max-content;animation:rolar 150s linear infinite;align-items:center;mix-blend-mode:multiply}
+  .logos-in:hover .trilho,.logos-in:focus-within .trilho,.logos.pausado .trilho{animation-play-state:paused}
+  .trilho img{flex:none;width:144px;height:112px;object-fit:contain;opacity:.85}
+  .logos-pausa{display:block;margin:14px auto 0;padding:6px 12px;border:1px solid rgba(35,31,32,.25);border-radius:4px;background:transparent;color:var(--preto);font:inherit;font-size:12px;cursor:pointer}
+  @keyframes rolar{to{transform:translateX(-50%)}}
+
+  /* Soluções: 3 produtos */
+  .topo-sec{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:64px}
+  .setas{display:flex;gap:10px}
+  .seta-btn{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--preto);background:transparent;font-size:20px;cursor:pointer;transition:.15s;color:var(--preto)}
+  .seta-btn:hover{background:var(--preto);color:var(--amarelo)}
+  .produtos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .sol{display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;position:relative;color:var(--branco);background:var(--g1)}
+  .sol img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .sol:hover img{transform:scale(1.05)}
+  .sol::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(23,20,21,.92))}
+  .sol-txt{position:absolute;left:24px;right:24px;bottom:24px;z-index:1}
+  .sol-n{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--amarelo)}
+  .sol h3{font-size:clamp(23px,2.3vw,29px);font-weight:700;line-height:1.1;margin-top:4px;letter-spacing:-.02em}
+  .sol p{font-size:16px;color:#e6e5e5;margin-top:6px}
+  .sol-ir{position:absolute;top:20px;right:20px;z-index:1;width:46px;height:46px;border-radius:50%;background:var(--amarelo);color:var(--preto);display:grid;place-items:center;font-size:20px;transition:transform .2s}
+  .sol:hover .sol-ir{transform:rotate(-45deg)}
+
+  /* Processo */
+  .escuro{background:var(--escuro);color:var(--branco)}
+  .proc{background:var(--creme)}
+  .etapas{display:flex;height:440px;margin-top:64px;border-top:1px solid rgba(35,31,32,.14);border-bottom:1px solid rgba(35,31,32,.14)}
+  .etapa{flex:1;min-width:0;display:flex;flex-direction:column;padding:28px 24px;background:transparent;border:0;border-left:1px solid rgba(35,31,32,.14);font:inherit;color:var(--preto);text-align:left;cursor:pointer;transition:flex .6s cubic-bezier(.2,.7,.2,1),background .3s}
+  .etapa:first-child{border-left:0}
+  .etapa:not(.ativa):hover{background:rgba(255,255,255,.5)}
+  .etapa.ativa{flex:3.2;background:var(--preto);color:var(--branco);border-radius:16px;border-left-color:transparent;cursor:default;padding:36px 40px;margin:-1px 0}
+  .etapa.ativa+.etapa{border-left-color:transparent}
+  .etapa-n{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1;color:var(--g3);transition:color .3s,font-size .4s}
+  .etapa:not(.ativa):hover .etapa-n{color:var(--preto)}
+  .etapa.ativa .etapa-n{font-size:clamp(64px,6.5vw,96px);color:var(--amarelo)}
+  .etapa-t{margin-top:auto;font-size:17px;font-weight:600;line-height:1.25;color:var(--g1)}
+  .etapa.ativa .etapa-t{font-size:clamp(26px,2.6vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--branco)}
+  .etapa-d{max-height:0;overflow:hidden;opacity:0;font-size:18px;line-height:1.55;color:#d9d6d6;max-width:40ch}
+  .etapa.ativa .etapa-d{max-height:200px;opacity:1;margin-top:14px;transition:opacity .4s .3s}
+  .etapas-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+  .etapas-cont{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--g1)}
+  .etapas-cont b{font-style:normal;font-family:Poppins,sans-serif;font-weight:700;color:var(--preto)}
+
+  /* Impacto */
+  .impacto{position:relative;color:var(--branco);background:var(--escuro);overflow:hidden}
+  .impacto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+  .impacto::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(23,20,21,.84)}
+  .impacto .wrap{position:relative;z-index:2}
+  .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:64px}
+  .num{border-top:1px solid rgba(255,255,255,.3);padding-top:20px}
+  .num b{display:block;font-size:clamp(36px,4.2vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--amarelo);white-space:nowrap}
+  .num span{display:block;font-size:16px;margin-top:10px;color:#e6e5e5;line-height:1.35}
+
+  /* Entregas */
+  .entregas{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:360px;gap:28px}
+  .ent{position:relative;border-radius:16px;overflow:hidden;background:var(--g1);color:var(--branco)}
+  .ent img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .ent:hover img{transform:scale(1.05)}
+  .ent::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(23,20,21,.9))}
+  .ent-txt{position:absolute;left:28px;right:28px;bottom:26px;z-index:1}
+  .ent-cli{font-size:clamp(20px,2vw,28px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+  .ent-exp{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--amarelo);margin-top:4px}
+  .ent-dado{position:absolute;top:22px;left:22px;z-index:1;background:var(--amarelo);color:var(--preto);font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px}
+  .nota{font-size:13px;color:var(--g2);margin-top:16px}
+  .ent-num{background:var(--preto);display:flex;flex-direction:column;justify-content:space-between;padding:32px}
+  .ent-num::after{display:none}
+  .ent-num .ent-txt{position:static}
+  .ent-grande{font-size:clamp(48px,5.4vw,84px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--amarelo)}
+  .ent-exp{max-width:34ch}
+
+  /* Ferramentas */
+  .ferr{background:var(--branco)}
+  .ferr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  .fer{border-radius:16px;padding:clamp(28px,3vw,40px);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:var(--creme);border:0;transition:transform .15s}
+  .fer:hover{transform:translateY(-3px)}
+  .fer.dest{background:var(--escuro);color:var(--branco)}
+  .fer small{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--ouro)}
+  .fer.dest small{color:var(--amarelo)}
+  .fer h3{font-size:23px;font-weight:700;line-height:1.15;margin-top:6px;letter-spacing:-.01em}
+  .fer span{font-weight:600;font-size:15px;margin-top:18px}
+  .fer p{font-size:16px;color:var(--g1);margin-top:8px}
+  .fer.dest p{color:var(--g4)}
+  .ferr-lead{font-size:clamp(17px,1.5vw,19px);color:var(--g1);max-width:56ch;margin-top:16px}
+  .livro-dest{display:grid;grid-template-columns:1.1fr 1fr;margin-top:64px;border-radius:16px;overflow:hidden;background:var(--creme);border:0;transition:transform .15s}
+  .livro-dest:hover{transform:translateY(-3px)}
+  .livro-img{min-height:320px;background:var(--g4)}
+  .livro-img img{width:100%;height:100%;object-fit:cover}
+  .livro-txt{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center}
+  .livro-txt small{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--ouro)}
+  .livro-txt h3{font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin-top:6px}
+  .livro-txt p{font-size:17px;color:var(--g1);margin-top:14px;max-width:44ch}
+  .livro-txt .link{font-weight:600;margin-top:22px}
+  .ferr-grid{margin-top:28px;gap:28px}
+  .estante{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center;background:var(--creme);border-radius:16px;padding:clamp(24px,3.5vw,40px)}
+  .estante-info small{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--g1)}
+  .estante-info h3{font-size:clamp(22px,2.4vw,30px);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin-top:6px}
+  .estante-info p{font-size:16px;color:var(--g1);margin-top:10px;max-width:42ch;min-height:3.2em}
+  .estante-info .link{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;border-bottom:2px solid var(--amarelo);padding-bottom:2px}
+  .estante-info .link:hover{border-color:var(--preto)}
+  .prateleira{display:flex;align-items:flex-end;justify-content:flex-end}
+  .grupo{display:flex;flex-direction:column;align-items:center}
+  .grupo-livros{display:flex;align-items:flex-end;gap:4px;padding:0 14px;height:252px;border-bottom:12px solid #D8CCB8;box-shadow:0 12px 14px -10px rgba(35,31,32,.35)}
+  .grupo:first-child .grupo-livros{padding-left:6px;border-bottom-left-radius:4px}
+  .grupo:last-child .grupo-livros{padding-right:6px;border-bottom-right-radius:4px}
+  .grupo-leg{margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--g2);white-space:nowrap}
+  .livro{--esp:34px;--capa:144px;position:relative;flex:none;display:block;height:216px;width:var(--esp);padding:0;border:0;border-radius:3px 3px 0 0;overflow:hidden;cursor:pointer;font:inherit;transition:width .5s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s;box-shadow:inset -3px 0 0 rgba(0,0,0,.12),inset 2px 0 0 rgba(255,255,255,.12)}
+  .livro:not(.ativo):hover{transform:translateY(-10px)}
+  .livro.ativo{width:var(--capa);transform:translateY(-8px);box-shadow:0 14px 24px rgba(35,31,32,.25)}
+  .livro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s .15s}
+  .livro.ativo img{opacity:1}
+  .lomb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0;transition:opacity .2s}
+  .livro.ativo .lomb{opacity:0}
+  .lomb b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;font-weight:600;letter-spacing:.01em;line-height:1.2;white-space:nowrap;margin-top:auto;max-height:100%;overflow:hidden}
+  .lomb i,.lomb em{font-family:var(--serif);font-style:italic;font-size:14px}
+  .livro-col{background:var(--preto);color:var(--branco)}
+  .livro-col .lomb i{color:var(--amarelo)}
+  .livro-campo{--esp:46px;--capa:216px;background:var(--branco);color:var(--preto);border-left:5px solid var(--amarelo)}
+  .livro-campo .lomb b{font-weight:700;font-size:12px}
+  .livro-campo img{object-position:52% 46%;transform:scale(1.42)}
+  .livro-2027{--esp:42px;--capa:150px;background:var(--branco);color:var(--preto)}
+  .livro-2027 .lomb{padding-top:0}
+  .livro-2027 .lomb em{align-self:stretch;text-align:center;font-family:Poppins,sans-serif;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;background:var(--amarelo);padding:6px 0}
+  .capa-q{aspect-ratio:1;width:126px;background:#fff}
+  .capa-q img{object-position:52% 46%;transform:scale(1.42)}
+  .capa:hover,.capa:focus-visible,.capa.ativa{transform:translateY(-12px);box-shadow:0 14px 26px rgba(35,31,32,.24)}
+  .capa.ativa{outline:3px solid var(--amarelo);outline-offset:3px}
+  .ferr-2{grid-template-columns:1fr 1fr}
+  .colecao{margin-top:16px;background:var(--creme);border-radius:16px;padding:clamp(24px,3.5vw,40px);border:1px solid rgba(35,31,32,.08)}
+  .colecao-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .colecao h3{font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.15;margin-top:4px}
+  .colecao-topo p{font-size:15px;color:var(--g1);margin-top:6px;max-width:52ch}
+  .capas{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:28px}
+  .capas a{display:flex;flex-direction:column;gap:4px}
+  .capas img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px 8px 8px 4px;box-shadow:0 10px 24px rgba(35,31,32,.18);transition:transform .2s;margin-bottom:10px}
+  .capas a:hover img{transform:translateY(-6px) rotate(-1deg)}
+  .capas b{font-size:14px;line-height:1.25}
+  .capas span{font-size:12.5px;color:var(--g2)}
+  .em-breve{display:flex;gap:20px;align-items:center;margin-top:28px;padding-top:24px;border-top:1px solid rgba(35,31,32,.1)}
+  .em-breve img{width:72px;border-radius:3px 6px 6px 3px;box-shadow:0 6px 16px rgba(35,31,32,.2)}
+  .em-breve small{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ouro)}
+  .em-breve b{display:block;font-size:19px;margin-top:2px}
+  .em-breve span{display:block;font-size:14.5px;color:var(--g1);margin-top:4px}
+
+  /* Depoimentos (dentro de Impacto) */
+  .depos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:72px}
+  .depo{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;backdrop-filter:blur(4px)}
+  .depo blockquote{font-family:var(--serif);font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:#f3f2f2}
+  .depo figcaption{font-size:13.5px;color:var(--g4);border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+  .depo figcaption b{display:block;font-size:16px;color:var(--amarelo);margin-bottom:2px}
+
+  /* Depoimentos (seção própria) */
+  .depo-sec{background:var(--branco)}
+  .depo-slides{display:grid}
+  .depo-big{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s;max-width:900px}
+  .depo-big.ativo{opacity:1;visibility:visible}
+  .depo-logo{height:44px;width:auto;flex:none;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply;opacity:.8}
+  .depo-big blockquote{font-family:var(--serif);font-size:clamp(24px,3vw,40px);line-height:1.3;letter-spacing:-.01em}
+  .depo-big figcaption{margin-top:32px;display:flex;align-items:center;gap:20px;font-size:16px;color:var(--g1)}
+  .depo-big figcaption span{border-left:1px solid rgba(35,31,32,.2);padding-left:20px}
+  .depo-big figcaption b{display:block;font-size:18px;color:var(--preto)}
+  .depo-pontos{display:flex;gap:10px;margin-top:40px}
+  .depo-pontos button{width:10px;height:10px;border-radius:5px;border:0;background:rgba(35,31,32,.2);cursor:pointer;padding:0;transition:width .2s}
+  .depo-pontos button[aria-current="true"]{background:var(--preto);width:28px}
+
+  /* Chamada final com formulário */
+  .final{background:var(--creme)}
+  .entregas-sec{background:var(--creme)}
+  .final-box{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+  .final h2{font-size:clamp(36px,5vw,60px);line-height:1.1}
+  .final .lead{font-size:clamp(16px,1.5vw,18px);color:var(--g1);margin-top:20px;max-width:44ch}
+  .final-info{margin-top:32px;display:grid;gap:4px;font-size:15px}
+  .final-info a{font-weight:600;border-bottom:1.5px solid var(--amarelo)}
+  .form{background:var(--branco);border-radius:16px;padding:clamp(24px,3vw,36px);box-shadow:0 20px 60px rgba(35,31,32,.08)}
+  .form h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15}
+  .campo{margin-top:18px}
+  .campo label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .campo input{width:100%;font:inherit;font-size:15px;padding:13px 14px;border-radius:8px;border:1px solid #E0DDD8;background:#F7F5F1;color:var(--preto)}
+  .campo input:focus{outline:2px solid var(--preto);outline-offset:1px;background:var(--branco)}
+  .form .btn{width:100%;margin-top:24px;padding:16px}
+  .form small{display:block;font-size:12px;color:var(--g2);margin-top:14px;line-height:1.45}
+  .form small a{text-decoration:underline}
+  .ok{display:none;text-align:center;padding:24px 0}
+  .ok h3{margin-bottom:10px}
+  .ok p{color:var(--g1);font-size:15px;margin-bottom:20px}
+  .form.enviado .campos{display:none}
+  .form.enviado .ok{display:block}
+
+  /* Rodapé */
+  footer{background:var(--escuro);color:var(--g4);padding:56px 0 28px;font-size:14px}
+  .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+  .foot img{height:44px;width:auto}
+  .foot p{margin-top:16px;max-width:32ch}
+  .foot h4{color:var(--branco);font-size:14px;font-weight:600;margin-bottom:14px}
+  .foot ul{list-style:none;display:grid;gap:9px}
+  .foot a:hover{color:var(--amarelo)}
+  .legal{border-top:1px solid #2f2a2b;margin-top:44px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--g3)}
+
+  @media (max-width:900px){
+    .produtos{grid-template-columns:1fr 1fr}
+    .produtos .sol:last-child{grid-column:span 2;aspect-ratio:16/9}
+    .estante{grid-template-columns:1fr}
+    .prateleira{justify-content:flex-start;overflow-x:auto;padding-top:14px;scrollbar-width:none}
+    .nums{grid-template-columns:repeat(2,1fr);row-gap:40px}
+    .entregas{grid-template-columns:1fr 1fr;grid-auto-rows:280px;gap:16px}
+    .ferr-grid{grid-template-columns:1fr}
+    .fer{min-height:150px}
+    .livro-dest{grid-template-columns:1fr}
+    .livro-img{min-height:240px}
+    .capas{grid-template-columns:repeat(3,1fr)}
+    .depos{grid-template-columns:1fr}
+    .etapas{flex-direction:column;height:auto}
+    .etapa{flex:none;flex-direction:row;align-items:center;gap:16px;padding:20px 8px;border-left:0;border-top:1px solid rgba(35,31,32,.14)}
+    .etapa:first-child{border-top:0}
+    .etapa-t{margin-top:0}
+    .etapa.ativa{flex-direction:column;align-items:flex-start;gap:0;padding:28px 24px;margin:8px 0}
+    .etapa.ativa+.etapa{border-top-color:transparent}
+    .etapa.ativa .etapa-n{font-size:56px}
+    .etapa.ativa .etapa-t{margin-top:24px}
+    .final-box{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .menu{display:none;position:absolute;top:76px;left:0;right:0;background:var(--branco);flex-direction:column;align-items:flex-start;padding:20px var(--gutter) 28px;gap:18px}
+    .menu.aberto{display:flex}
+    .menu a:not(.btn){color:var(--preto)}
+    .menu .btn-c{color:var(--preto);border-color:var(--preto)}
+    .burger{display:block}
+    .topo-sec{flex-direction:column;align-items:flex-start}
+    .setas{display:none}
+  }
+  @media (max-width:520px){
+    .produtos{grid-template-columns:1fr}
+    .produtos .sol:last-child{grid-column:auto;aspect-ratio:3/4}
+    .trilho{gap:8px}
+    .trilho img{width:128px;height:96px}
+    .entregas{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:260px}
+    .ent:first-child{grid-column:auto}
+    .foot{grid-template-columns:1fr}
+    .capas{grid-template-columns:repeat(2,1fr)}
+    .em-breve{align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){.trilho{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:32px}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="cab">
+  <div class="wrap nav">
+    <a class="logo" href="#topo" aria-label="Aldeia Incompany, início"><img class="logo-claro" src="img/logo-aldeia-incompany-branco.svg" alt="Aldeia Incompany"><img class="logo-escuro" src="img/logo-aldeia-incompany-escuro.svg" alt="" aria-hidden="true"></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#como">Como funciona</a></li>
+      <li><a href="#impacto">Impacto</a></li>
+      <li><a class="btn btn-c" href="#contato">Quero uma proposta</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="topo">
+
+  <section class="hero">
+    <img src="https://incompany.aldeia.cc/images/incompany/uploads/team-music-20261002-5.webp" alt="Pessoas sorrindo e tocando percussão juntas em um team building da Aldeia" style="object-position:50% 40%">
+    <div class="wrap">
+      <p class="rotulo">Consultoria de performance de times</p>
+      <h1>Soluções para times e para <span class="it">quem lidera times.</span></h1>
+      <div class="hero-pe">
+        <p>Ciência dos times e experiências que viram memória.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="logos" aria-label="Clientes da Aldeia Incompany"><div class="logos-in" tabindex="0"><div class="trilho" id="trilho"></div></div><button class="logos-pausa" type="button" aria-pressed="false">Pausar logos</button></div>
+
+  <section id="solucoes">
+    <div class="wrap">
+      <div class="topo-sec">
+        <h2>Do team building à liderança, <span class="it">sob medida.</span></h2>
+      </div>
+      <div class="produtos">
+        <a class="sol" href="https://incompany.aldeia.cc/team-building/">
+          <img src="https://incompany.aldeia.cc/images/incompany/uploads/team-music-20261002-1.webp" alt="Time tocando percussão em um team building da Aldeia" loading="lazy">
+          <span class="sol-ir">&rarr;</span>
+          <div class="sol-txt"><span class="sol-n">Para o time se conectar</span><h3>Team Building</h3><p>Experiências que transformam equipes em times.</p></div>
+        </a>
+        <a class="sol" href="https://incompany.aldeia.cc/workshop-de-team-skills/">
+          <img src="https://incompany.aldeia.cc/images/incompany/uploads/lideranca-consultoria-02-conexao-38a5cff.jpg" alt="Participantes em roda segurando fios coloridos que formam uma teia" loading="lazy">
+          <span class="sol-ir">&rarr;</span>
+          <div class="sol-txt"><span class="sol-n">Para o time trabalhar junto</span><h3>Team Skills</h3><p>As habilidades que um time treina junto: comunicação, execução e decisão.</p></div>
+        </a>
+        <a class="sol" href="https://incompany.aldeia.cc/workshop-de-lideranca-habilitadora/">
+          <img src="https://incompany.aldeia.cc/images/incompany/uploads/lideranca-hero-simulador-cenario-real.jpg" alt="Facilitadora conduz uma vivência com líderes em pequenos grupos" loading="lazy">
+          <span class="sol-ir">&rarr;</span>
+          <div class="sol-txt"><span class="sol-n">Para quem lidera o time</span><h3>Liderança Habilitadora</h3><p>Líderes que preparam o time para decidir e executar sem depender deles.</p></div>
+        </a>
+      </div>
+      <div class="sec-cta">
+        <p>Não sabe qual formato combina com o seu time? A gente indica.</p>
+        <a class="btn btn-p" href="#contato">Quero uma proposta &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="proc" id="como">
+    <div class="wrap">
+      <h2>Do diagnóstico ao <span class="it">resultado medido.</span></h2>
+      <div class="etapas" id="etapas">
+        <button class="etapa ativa" aria-expanded="true">
+          <span class="etapa-n">01</span><span class="etapa-t">Diagnóstico</span>
+          <span class="etapa-d">Entendemos o desafio e medimos o time com o Teste das 6 Alavancas.</span>
+        </button>
+        <button class="etapa" aria-expanded="false">
+          <span class="etapa-n">02</span><span class="etapa-t">Desenho com o RH</span>
+          <span class="etapa-d">Escolhemos o formato e ajustamos à linguagem da sua empresa.</span>
+        </button>
+        <button class="etapa" aria-expanded="false">
+          <span class="etapa-n">03</span><span class="etapa-t">Experiência</span>
+          <span class="etapa-d">Produção completa, online, híbrida ou presencial. Você cuida do resto do evento.</span>
+        </button>
+        <button class="etapa" aria-expanded="false">
+          <span class="etapa-n">04</span><span class="etapa-t">Acordos</span>
+          <span class="etapa-d">O time transforma o que viveu em acordos para o dia a dia.</span>
+        </button>
+        <button class="etapa" aria-expanded="false">
+          <span class="etapa-n">05</span><span class="etapa-t">Resultado</span>
+          <span class="etapa-d">Medimos o NPS de cada encontro e reavaliamos o diagnóstico no fim do ciclo.</span>
+        </button>
+      </div>
+      <div class="etapas-nav">
+        <span class="etapas-cont" id="etapas-cont"><b>01</b> de 05</span>
+        <div class="setas">
+          <button class="seta-btn" data-e="-1" aria-label="Etapa anterior">&larr;</button>
+          <button class="seta-btn" data-e="1" aria-label="Próxima etapa">&rarr;</button>
+        </div>
+      </div>
+      <div class="sec-cta">
+        <p>O primeiro passo é uma conversa sobre o desafio do seu time.</p>
+        <a class="link-cta" href="#contato">Começar pelo diagnóstico &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="impacto" id="impacto">
+    <img src="https://incompany.aldeia.cc/images/incompany/uploads/lideranca-fechamento-plateia-pb.jpg" alt="" loading="lazy">
+    <div class="wrap">
+      <h2>Medimos cada entrega. <span class="it">O resultado aparece.</span></h2>
+      <div class="nums">
+        <div class="num"><b>98</b><span>NPS dos participantes</span></div>
+        <div class="num"><b>4.8</b><span>CSAT dos contratantes</span></div>
+        <div class="num"><b>+100</b><span>empresas atendidas</span></div>
+        <div class="num"><b>+5 mil</b><span>profissionais treinados</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="depo-sec">
+    <div class="wrap">
+      <div class="topo-sec">
+        <h2>O que dizem <span class="it">os contratantes.</span></h2>
+        <div class="setas">
+          <button class="seta-btn" data-d="-1" aria-label="Depoimento anterior">&larr;</button>
+          <button class="seta-btn" data-d="1" aria-label="Próximo depoimento">&rarr;</button>
+        </div>
+      </div>
+      <div class="depo-slides" aria-live="polite">
+        <figure class="depo-big ativo">
+          <blockquote>“Comecei com o objetivo de mudar a gestão do meu time de tradicional para ágil. Seis meses depois da implantação, os resultados já ficaram evidentes.”</blockquote>
+          <figcaption><img class="depo-logo" src="https://incompany.aldeia.cc/images/incompany/clients-2026-09/logo-30.webp" alt="Sebrae PR"><span>Gerente de Atendimento e Relacionamento, Paraná</span></figcaption>
+        </figure>
+        <figure class="depo-big">
+          <blockquote>“Gostaríamos de agradecer a todos os envolvidos nesse evento incrível. A colaboração de cada um foi fundamental para o sucesso dessa iniciativa.”</blockquote>
+          <figcaption><img class="depo-logo" src="https://incompany.aldeia.cc/images/incompany/clients-2026-09/logo-14.webp" alt="Grupo Boticário"><span>Contratante</span></figcaption>
+        </figure>
+        <figure class="depo-big">
+          <blockquote>“A equipe conduziu de forma clara, educada e com excelência as atividades propostas.”</blockquote>
+          <figcaption><img class="depo-logo" src="https://incompany.aldeia.cc/images/incompany/clients-2026-09/logo-6.webp" alt="CEMIG"><span>Analista Sênior, Gerência de P&amp;D</span></figcaption>
+        </figure>
+      </div>
+      <div class="depo-pontos" id="depo-pontos"></div>
+      <div class="sec-cta">
+        <p>Quer esse resultado no seu time?</p>
+        <a class="btn btn-p" href="#contato">Falar com a Aldeia &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="entregas-sec" id="cases">
+    <div class="wrap">
+      <div class="topo-sec">
+        <h2>Projetos que já <span class="it">deram resultado.</span></h2>
+        <a class="btn btn-l" href="https://www.instagram.com/aldeia_incompany/" target="_blank" rel="noopener">Veja mais no Instagram &rarr;</a>
+      </div>
+      <div class="entregas">
+        <a class="ent ent-num" href="https://incompany.aldeia.cc/treinamento-de-lideranca-para-empresas/">
+          <span class="ent-grande">NPS 100</span>
+          <div class="ent-txt"><div class="ent-cli">Magalu</div><div class="ent-exp">Encontro de 50 líderes da logística, de várias regiões, em 7 horas online.</div></div>
+        </a>
+        <a class="ent" href="https://incompany.aldeia.cc/projetos-especiais/">
+          <img src="img/case-furukawa.jpg" alt="Sessão de ideação conduzida pela Aldeia na Furukawa Electric" loading="lazy">
+          <span class="ent-dado">+1.280 ideias</span>
+          <div class="ent-txt"><div class="ent-cli">Furukawa Electric</div><div class="ent-exp">Design Thinking gamificado em 11 sessões, em três países.</div></div>
+        </a>
+        <a class="ent" href="https://incompany.aldeia.cc/projetos-especiais/">
+          <img src="img/case-bosch.jpg" alt="Abertura da jornada de empreendedores internos da Bosch, em uma das fábricas" loading="lazy">
+          <span class="ent-dado">Meses de discussão em 4 dias</span>
+          <div class="ent-txt"><div class="ent-cli">Bosch</div><div class="ent-exp">Design Sprint no programa Times de Alto Desempenho.</div></div>
+        </a>
+        <a class="ent" href="https://incompany.aldeia.cc/trilhas-e-imersoes/aceleracao-de-startups/">
+          <img src="img/case-sebrae.jpg" alt="Painel do programa de startups do Sebrae Paraná" loading="lazy">
+          <span class="ent-dado">+100 startups aceleradas</span>
+          <div class="ent-txt"><div class="ent-cli">Sebrae PR</div><div class="ent-exp">Programas de pré-aceleração, do pitch à avaliação de maturidade.</div></div>
+        </a>
+        <a class="ent" href="https://incompany.aldeia.cc/workshops-e-palestras/">
+          <img src="img/case-herbarium.jpg" alt="Participantes montando um storyboard no workshop da Herbarium" loading="lazy">
+          <span class="ent-dado">27 horas de formação</span>
+          <div class="ent-txt"><div class="ent-cli">Herbarium</div><div class="ent-exp">4 workshops de Comunicação e Gestão de Projetos para 30 colaboradores, ligados aos PDIs de cada um.</div></div>
+        </a>
+        <a class="ent" href="https://incompany.aldeia.cc/trilhas-e-imersoes/intraempreendedorismo/">
+          <img src="img/case-scania.jpg" alt="Participantes do Scania Innovation Factory reunidos no espaço do programa" loading="lazy">
+          <span class="ent-dado">Inovação fora do negócio principal</span>
+          <div class="ent-txt"><div class="ent-cli">Scania · Innovation Factory</div><div class="ent-exp">Empreendedores internos criando novos negócios para o futuro do transporte e da logística.</div></div>
+        </a>
+      </div>
+      <div class="sec-cta">
+        <p>O próximo case pode ser o do seu time.</p>
+        <a class="link-cta" href="#contato">Quero uma proposta &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ferr">
+    <div class="wrap">
+      <p class="rotulo">Ciência dos times</p>
+      <h2 style="margin-top:16px">Livros e ferramentas para <span class="it">o seu time.</span></h2>
+      <p class="ferr-lead">O que a Aldeia aprendeu pesquisando times, em formatos para você aplicar com o seu.</p>
+
+      <!-- Estante de lombadas: passe o mouse para tirar o livro da prateleira -->
+      <div class="estante">
+        <div class="estante-info" aria-live="polite">
+          <small id="liv-rot">Livro impresso · 2025</small>
+          <h3 id="liv-tit">O livro de campo da Performance de Times</h3>
+          <p id="liv-desc">O guia prático para transformar um grupo de trabalho em time, uma alavanca por vez.</p>
+          <a class="link" id="liv-link" href="https://ricardodoria.com.br/livro-de-campo-da-performance-de-times/" target="_blank" rel="noopener"><span id="liv-cta">Conhecer o livro</span> &rarr;</a>
+        </div>
+        <div class="prateleira" role="group" aria-label="Livros da Aldeia">
+          <div class="grupo">
+            <div class="grupo-livros">
+              <button class="livro livro-campo ativo" type="button" aria-pressed="true" data-rot="Livro impresso · 2025" data-tit="O livro de campo da Performance de Times" data-desc="O guia prático para transformar um grupo de trabalho em time, uma alavanca por vez." data-link="https://ricardodoria.com.br/livro-de-campo-da-performance-de-times/" data-cta="Conhecer o livro">
+                <span class="lomb"><b>Performance de Times</b></span>
+                <img src="https://ricardodoria.com.br/_astro/mockup-topo.DsNNOjWu_LkFkj.webp" alt="Capa: O livro de campo da Performance de Times" loading="lazy">
+              </button>
+            </div>
+            <span class="grupo-leg">Livro de campo</span>
+          </div>
+          <div class="grupo">
+            <div class="grupo-livros">
+              <a class="livro livro-col" href="https://www.amazon.com.br/Clareza-A%C3%A7%C3%A3o-Ferramentas-Objetivos-Performance-ebook/dp/B0FPD832YC" target="_blank" rel="noopener" data-rot="E-book · Coleção 6 Alavancas" data-tit="Clareza em Ação" data-desc="Ferramentas para alinhar objetivos e dar direção ao time." data-link="https://www.amazon.com.br/Clareza-A%C3%A7%C3%A3o-Ferramentas-Objetivos-Performance-ebook/dp/B0FPD832YC" data-cta="Ver na Amazon">
+                <span class="lomb"><i>i.</i><b>Clareza em Ação</b></span>
+                <img src="https://ricardodoria.com.br/_astro/capa-clareza-em-acao-ricardo-doria-colecao-6-alavancas.C3t4F3JX_2zopV.jpg" alt="Capa: Clareza em Ação" loading="lazy">
+              </a>
+              <a class="livro livro-col" href="https://www.amazon.com.br/Seguran%C3%A7a-Psicol%C3%B3gica-Foco-Pesquisas-Performance-ebook/dp/B0FPDFPL78" target="_blank" rel="noopener" data-rot="E-book · Best-seller na Amazon" data-tit="Segurança Psicológica em Foco" data-desc="O que dizem as pesquisas e como colocar em prática no seu time." data-link="https://www.amazon.com.br/Seguran%C3%A7a-Psicol%C3%B3gica-Foco-Pesquisas-Performance-ebook/dp/B0FPDFPL78" data-cta="Ver na Amazon">
+                <span class="lomb"><i>ii.</i><b>Segurança Psicológica</b></span>
+                <img src="https://ricardodoria.com.br/_astro/capa-seguranca-psicologica-em-foco-ricardo-doria-colecao-6-alavancas.DmXWC5qx_Z12x4FG.jpg" alt="Capa: Segurança Psicológica em Foco" loading="lazy">
+              </a>
+              <a class="livro livro-col" href="https://www.amazon.com.br/Responsabilidade-Compartilhada-Accountability-Alavancas-Performance-ebook/dp/B0FPBG6VNC" target="_blank" rel="noopener" data-rot="E-book · Coleção 6 Alavancas" data-tit="Responsabilidade Compartilhada" data-desc="A ciência da accountability aplicada ao trabalho em equipe." data-link="https://www.amazon.com.br/Responsabilidade-Compartilhada-Accountability-Alavancas-Performance-ebook/dp/B0FPBG6VNC" data-cta="Ver na Amazon">
+                <span class="lomb"><i>iii.</i><b>Responsabilidade</b></span>
+                <img src="https://ricardodoria.com.br/_astro/capa-responsabilidade-compartilhada-ricardo-doria-colecao-6-alavancas.BvGK-bku_13vjgw.jpg" alt="Capa: Responsabilidade Compartilhada" loading="lazy">
+              </a>
+              <a class="livro livro-col" href="https://www.amazon.com.br/Colabora%C3%A7%C3%A3o-Inteligente-Conhecimento-Acad%C3%AAmico-Performance-ebook/dp/B0FPBCT56D" target="_blank" rel="noopener" data-rot="E-book · Coleção 6 Alavancas" data-tit="Colaboração Inteligente" data-desc="Do conhecimento acadêmico à colaboração eficaz." data-link="https://www.amazon.com.br/Colabora%C3%A7%C3%A3o-Inteligente-Conhecimento-Acad%C3%AAmico-Performance-ebook/dp/B0FPBCT56D" data-cta="Ver na Amazon">
+                <span class="lomb"><i>iv.</i><b>Colaboração Inteligente</b></span>
+                <img src="https://ricardodoria.com.br/_astro/capa-colaboracao-inteligente-ricardo-doria-colecao-6-alavancas.eGvAJgVl_Z2fB98o.jpg" alt="Capa: Colaboração Inteligente" loading="lazy">
+              </a>
+              <a class="livro livro-col" href="https://www.amazon.com.br/Fio-Confian%C3%A7a-Construindo-Evid%C3%AAncias-Performance-ebook/dp/B0FPBFCR8N" target="_blank" rel="noopener" data-rot="E-book · Coleção 6 Alavancas" data-tit="O Fio da Confiança" data-desc="Como construir times de confiança com base em evidências." data-link="https://www.amazon.com.br/Fio-Confian%C3%A7a-Construindo-Evid%C3%AAncias-Performance-ebook/dp/B0FPBFCR8N" data-cta="Ver na Amazon">
+                <span class="lomb"><i>v.</i><b>O Fio da Confiança</b></span>
+                <img src="https://ricardodoria.com.br/_astro/capa-o-fio-da-confianca-ricardo-doria-colecao-6-alavancas.GkkvBYZf_14lfd1.jpg" alt="Capa: O Fio da Confiança" loading="lazy">
+              </a>
+              <a class="livro livro-col" href="https://www.amazon.com.br/Adaptabilidade-Movimento-Cient%C3%ADficas-Resilientes-Performance-ebook/dp/B0FPDHKMMS" target="_blank" rel="noopener" data-rot="E-book · Coleção 6 Alavancas" data-tit="Adaptabilidade em Movimento" data-desc="Bases científicas e exercícios para times resilientes." data-link="https://www.amazon.com.br/Adaptabilidade-Movimento-Cient%C3%ADficas-Resilientes-Performance-ebook/dp/B0FPDHKMMS" data-cta="Ver na Amazon">
+                <span class="lomb"><i>vi.</i><b>Adaptabilidade</b></span>
+                <img src="https://ricardodoria.com.br/_astro/capa-adaptabilidade-em-movimento-ricardo-doria-colecao-6-alavancas.DZ6ilxBx_Z23oESR.jpg" alt="Capa: Adaptabilidade em Movimento" loading="lazy">
+              </a>
+            </div>
+            <span class="grupo-leg">Coleção 6 Alavancas</span>
+          </div>
+          <div class="grupo">
+            <div class="grupo-livros">
+              <button class="livro livro-2027" type="button" aria-pressed="false" data-rot="Lançamento 2027 · Alta Books" data-tit="Seu time é mesmo um time?" data-desc="O problema nunca foi de soft skills individuais, e sim de team skills coletivas." data-link="https://ricardodoria.com.br/livro/" data-cta="Receber aviso de lançamento">
+                <span class="lomb"><em>2027</em><b>Seu time é<br>mesmo um time?</b></span>
+                <img src="https://ricardodoria.com.br/_astro/seu-time-e-mesmo-um-time.BoelNIw3_Z2oDDjk.jpg" alt="Capa: Seu time é mesmo um time?" loading="lazy">
+              </button>
+            </div>
+            <span class="grupo-leg">Em 2027</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagnóstico e podcast -->
+      <div class="ferr-grid ferr-2">
+        <a class="fer dest" href="https://teamlevers.com/teste-6-alavancas">
+          <div>
+            <small>Diagnóstico gratuito</small>
+            <h3>Teste das 6 Alavancas</h3>
+            <p>Descubra onde o seu time está forte e onde precisa evoluir.</p>
+          </div>
+          <span>Fazer o teste &rarr;</span>
+        </a>
+        <a class="fer" href="https://www.instagram.com/aldeia_incompany/">
+          <div>
+            <small>Podcast</small>
+            <h3>Team Work em Foco</h3>
+            <p>Conversas sobre o que faz o aprendizado sair da sala e chegar à rotina do time.</p>
+          </div>
+          <span>Ouvir episódios &rarr;</span>
+        </a>
+      </div>
+
+      <div class="sec-cta">
+        <p>Quer levar o método das 6 Alavancas para os líderes da sua empresa?</p>
+        <a class="link-cta" href="#contato">Levar para minha empresa &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="contato">
+    <div class="wrap final-box">
+      <div>
+        <h2>Conte o desafio do seu time. A gente desenha <span class="it">a experiência.</span></h2>
+        <p class="lead">Respondemos com uma proposta sob medida: formato, duração e o que vamos trabalhar com o time.</p>
+        <div class="final-info">
+          <span>Prefere e-mail? <a href="mailto:incompany@aldeia.cc">incompany@aldeia.cc</a></span>
+        </div>
+      </div>
+      <form class="form" id="form" novalidate>
+        <div class="campos">
+          <h3>Leve a Aldeia para sua empresa</h3>
+          <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+          <div class="campo"><label for="f-email">E-mail corporativo</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="campo"><label for="f-tel">Telefone / WhatsApp</label><input id="f-tel" name="telefone" type="tel" autocomplete="tel" required></div>
+          <button class="btn btn-p" type="submit">Quero desenvolver meu time</button>
+          <p class="prazo">Respondemos em até 24 horas úteis.</p>
+          <small>Ao enviar, você aceita ser contatado pela Aldeia Incompany pelo WhatsApp. <a href="https://incompany.aldeia.cc/politicas-de-privacidade-e-termos-de-uso/">Política de Privacidade</a>.</small>
+        </div>
+        <div class="ok" role="status">
+          <h3>Recebemos seu contato!</h3>
+          <p>Para agilizar, chame a gente no WhatsApp.</p>
+          <a class="btn btn-a" href="https://api.whatsapp.com/send?phone=554137960158&text=Oi!%20Acabei%20de%20preencher%20o%20formul%C3%A1rio%20no%20site%20da%20Aldeia%20Incompany.">Chamar no WhatsApp</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="img/logo-aldeia-incompany-branco.svg" alt="Aldeia Incompany">
+        <p>Consultoria de performance de times. Soluções para times e para quem lidera times.</p>
+      </div>
+      <div>
+        <h4>Soluções</h4>
+        <ul>
+          <li><a href="https://incompany.aldeia.cc/team-building/">Team building</a></li>
+          <li><a href="https://incompany.aldeia.cc/workshops-e-palestras/">Workshops</a></li>
+          <li><a href="https://incompany.aldeia.cc/treinamento-de-lideranca-para-empresas/">Liderança</a></li>
+          <li><a href="https://incompany.aldeia.cc/trilhas-e-imersoes/">Programas e trilhas</a></li>
+          <li><a href="https://incompany.aldeia.cc/projetos-especiais/">Projetos especiais</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Aldeia</h4>
+        <ul>
+          <li><a href="https://incompany.aldeia.cc/news-incompany/">News</a></li>
+          <li><a href="https://cursos.aldeia.cc/">Academy</a></li>
+          <li><a href="https://coworking.aldeia.cc/">Coworkings</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:incompany@aldeia.cc">incompany@aldeia.cc</a></li>
+          <li><a href="https://www.instagram.com/aldeia_incompany/">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/showcase/aldeia-incompany/">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>Aldeia Academy Apoio Administrativo Ltda · CNPJ 34.766.630/0001-93 · Curitiba, PR</span>
+      <a href="https://incompany.aldeia.cc/politicas-de-privacidade-e-termos-de-uso/">Privacidade e termos</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Logos: os 35 clientes do site atual
+  const NOMES=["99","Agrotis","AAM","Bosch","Copel","Cemig","EBANX","Fundação Grupo Boticário","Globo","Google","General Mills","GRPCOM","Grendene","Grupo Boticário","Grupo Marista","Gemalto","Horsch","Inter","iFood","Kraft Heinz","Magazine Luiza","Netflix","PicPay","Positivo","Philip Morris International","Petlove","Renault","Senac","Smart Fit","Sebrae","Telefônica","Uber","Unilever","Vale","Wella"];
+  const l=NOMES.map((n,i)=>`<img src="https://incompany.aldeia.cc/images/incompany/clients-2026-09/logo-${i+1}.webp" alt="${n}">`).join("");
+  document.getElementById("trilho").innerHTML=l+l.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true"');
+  const pausa=document.querySelector(".logos-pausa");
+  pausa.addEventListener("click",()=>{const p=pausa.getAttribute("aria-pressed")!=="true";pausa.setAttribute("aria-pressed",p);pausa.textContent=p?"Retomar logos":"Pausar logos";pausa.closest(".logos").classList.toggle("pausado",p)});
+
+  // Cabeçalho fica sólido depois do hero
+  const cab=document.getElementById("cab");
+  const solido=()=>cab.classList.toggle("solido",scrollY>window.innerHeight*.75);
+  addEventListener("scroll",solido,{passive:true});solido();
+
+  // Depoimentos: um por vez
+  const dps=[...document.querySelectorAll(".depo-big")],pts=document.getElementById("depo-pontos");let di=0;
+  pts.innerHTML=dps.map((_,i)=>'<button aria-label="Depoimento '+(i+1)+'"></button>').join("");
+  const mostra=i=>{di=(i+dps.length)%dps.length;dps.forEach((d,k)=>d.classList.toggle("ativo",k===di));[...pts.children].forEach((b,k)=>b.setAttribute("aria-current",k===di))};
+  [...pts.children].forEach((b,k)=>b.addEventListener("click",()=>mostra(k)));
+  document.querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>mostra(di+Number(b.dataset.d))));
+  mostra(0);
+
+  // Estante de livros: passar o mouse, focar ou tocar troca o livro em destaque
+  const livros=[...document.querySelectorAll(".livro")];let tLiv;
+  const mostraLivro=c=>{livros.forEach(x=>{const a=x===c;x.classList.toggle("ativo",a);if(x.tagName==="BUTTON")x.setAttribute("aria-pressed",a)});
+    document.getElementById("liv-rot").textContent=c.dataset.rot;document.getElementById("liv-tit").textContent=c.dataset.tit;
+    document.getElementById("liv-desc").textContent=c.dataset.desc;document.getElementById("liv-cta").textContent=c.dataset.cta;
+    document.getElementById("liv-link").href=c.dataset.link};
+  livros.forEach(c=>{
+    c.addEventListener("mouseenter",()=>{clearTimeout(tLiv);tLiv=setTimeout(()=>mostraLivro(c),140)});
+    c.addEventListener("mouseleave",()=>clearTimeout(tLiv));
+    c.addEventListener("focus",()=>mostraLivro(c));
+    c.addEventListener("click",()=>mostraLivro(c));
+  });
+
+  // Etapas
+  const etapas=[...document.querySelectorAll(".etapa")],cont=document.getElementById("etapas-cont");let ei=0;
+  const abrir=k=>{ei=(k+etapas.length)%etapas.length;etapas.forEach((x,n)=>{const a=n===ei;x.classList.toggle("ativa",a);x.setAttribute("aria-expanded",a)});cont.innerHTML="<b>"+String(ei+1).padStart(2,"0")+"</b> de "+String(etapas.length).padStart(2,"0")};
+  etapas.forEach((e,n)=>{
+    e.addEventListener("click",()=>abrir(n));
+    e.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowDown"){ev.preventDefault();abrir(ei+1);etapas[ei].focus()}if(ev.key==="ArrowLeft"||ev.key==="ArrowUp"){ev.preventDefault();abrir(ei-1);etapas[ei].focus()}});
+  });
+  document.querySelectorAll("[data-e]").forEach(b=>b.addEventListener("click",()=>abrir(ei+Number(b.dataset.e))));
+  abrir(0);
+
+  // Formulário (protótipo: sem envio real)
+  const form=document.getElementById("form");
+  form.addEventListener("submit",ev=>{
+    ev.preventDefault();
+    const vazio=[...form.querySelectorAll("input")].find(i=>!i.value.trim()||!i.checkValidity());
+    if(vazio){vazio.focus();vazio.reportValidity();return}
+    form.classList.add("enviado");
+  });
+
+  // Botões de ação levam ao formulário e já posicionam no campo Nome
+  document.querySelectorAll('a[href="#contato"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>document.getElementById('f-nome').focus({preventScroll:true}),600)));
+
+  // Menu mobile
+  const bg=document.querySelector(".burger"),mn=document.getElementById("menu");
+  bg.addEventListener("click",()=>{const a=mn.classList.toggle("aberto");bg.setAttribute("aria-expanded",a);cab.classList.add("solido")});
+  mn.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>mn.classList.remove("aberto")));
+</script>
+</body>
+</html>
